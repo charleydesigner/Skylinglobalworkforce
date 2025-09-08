@@ -1,0 +1,1679 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYLIN GLOBAL WORKFORCE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><style>body { margin: 0; }</style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a4f8c;
+            --secondary: #3b82f6;
+            --accent: #ff6b35;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/534220/pexels-photo-534220.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Forms */
+        .form-section {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .required:after {
+            content: " *";
+            color: red;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-column p,
+        .footer-column a {
+            margin-bottom: 0.8rem;
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+            padding: 2rem 0;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        /* Document Upload Styles */
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--secondary);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-list {
+            margin-top: 1rem;
+        }
+        
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f5f7fa;
+            padding: 0.8rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Interview Booking */
+        .calendar-container {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .time-slot {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover, .time-slot.selected {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Terms and Conditions */
+        .terms-container {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Application Fee Notice */
+        .fee-notice {
+            background-color: #e8f4ff;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        
+        .fee-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 3rem 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-text {
+            font-size: 1.2rem;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .payment-method.active {
+            border-color: var(--secondary);
+            background-color: #e8f4ff;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background-color: #f0fff4;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 1px solid #c6f6d5;
+        }
+        
+        .success-message i {
+            font-size: 3rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+        
+        /* Country Flags */
+        .country-flags {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .country-flag {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .country-flag img {
+            width: 60px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .country-flag span {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        /* Receipt Styles */
+        #receipt {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .receipt-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .receipt-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .receipt-item .label {
+            font-weight: 600;
+        }
+        
+        .receipt-footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Assessment Styles */
+        .assessment-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .options {
+            display: grid;
+            gap: 0.8rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .results {
+            text-align: center;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .pass {
+            color: var(--success);
+        }
+        
+        .fail {
+            color: var(--danger);
+        }
+        
+        /* Download Section */
+        .download-section {
+            text-align: center;
+            padding: 2rem;
+            background-color: #e8f4ff;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .download-section i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <h1>SKYLIN GLOBAL WORKFORCE</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact &amp; BioData</a></li>
+                        <li><a href="#" class="nav-link" data-page="documents">Upload Documents</a></li>
+                        <li><a href="#" class="nav-link" data-page="interview">Book Interview</a></li>
+                        <li><a href="#" class="nav-link" data-page="assessment">Assessment</a></li>
+                        <li><a href="#" class="nav-link" data-page="payment">Payment</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page-content">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Global Opportunities for Skilled and Non-Skilled Labor</h2>
+                    <p>Connecting talented workers with international employment opportunities. Your journey to a better career starts here.</p>
+                    <a href="#" class="btn nav-link" data-page="contact">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="container">
+                <div class="stats-number">50,000+</div>
+                <div class="stats-text">Successful Placements Worldwide</div>
+            </div>
+        </div>
+
+        <div class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>We provide comprehensive labor migration services for both skilled and non-skilled workers seeking international opportunities.</p>
+                </div>
+                
+                <div class="country-flags">
+                    <div class="country-flag">
+                        <img src="https://flagcdn.com/w320/ca.png" alt="Canada">
+                        <span>Canada</span>
+                    </div>
+                    <div class="country-flag">
+                        <img src="https://flagcdn.com/w320/de.png" alt="Germany">
+                        <span>Germany</span>
+                    </div>
+                    <div class="country-flag">
+                        <img src="https://flagcdn.com/w320/ae.png" alt="UAE">
+                        <span>UAE</span>
+                    </div>
+                    <div class="country-flag">
+                        <img src="https://flagcdn.com/w320/qa.png" alt="Qatar">
+                        <span>Qatar</span>
+                    </div>
+                    <div class="country-flag">
+                        <img src="https://flagcdn.com/w320/sa.png" alt="Saudi Arabia">
+                        <span>Saudi Arabia</span>
+                    </div>
+                    <div class="country-flag">
+                        <img src="https://flagcdn.com/w320/gb.png" alt="UK">
+                        <span>UK</span>
+                    </div>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-img">
+                            <img src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=1" alt="Skilled Labor">
+                        </div>
+                        <div class="service-content">
+                            <h3>Skilled Labor Placement</h3>
+                            <p>We connect skilled professionals with top employers worldwide in various industries including construction, healthcare, and IT.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-img">
+                            <img src="https://images.pexels.com/photos/7360/startup-photo.jpg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=1" alt="Non-Skilled Labor">
+                        </div>
+                        <div class="service-content">
+                            <h3>Non-Skilled Opportunities</h3>
+                            <p>We provide employment opportunities for non-skilled workers in sectors like agriculture, hospitality, and manufacturing.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-img">
+                            <img src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=1" alt="Visa Processing">
+                        </div>
+                        <div class="service-content">
+                            <h3>Visa &amp; Documentation</h3>
+                            <p>We assist with visa processing, work permits, and all necessary documentation for a smooth migration process.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Success Stories</h2>
+                    <p>Hear from some of our successfully placed workers around the world</p>
+                </div>
+                
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "Thanks to Skylin Global, I got a job as a mason in Canada. The process was smooth and they helped with all the paperwork."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=1" alt="John Doe">
+                            </div>
+                            <div>
+                                <h4>John Doe</h4>
+                                <p>Mason in Canada</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I'm now working as a security guard in Dubai. Skylin made the entire process easy and provided great support throughout."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=1" alt="Sarah Johnson">
+                            </div>
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <p>Security Guard in UAE</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I was placed as a driver in Germany. The team at Skylin was professional and helped me every step of the way."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=1" alt="Michael Smith">
+                            </div>
+                            <div>
+                                <h4>Michael Smith</h4>
+                                <p>Driver in Germany</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & BioData Form Page -->
+    <section id="contact" class="page-content">
+        <div class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">Contact &amp; BioData Form</h2>
+                    <div class="fee-notice">
+                        <p><i class="fas fa-info-circle"></i> Please note: A non-refundable application fee of <span class="fee-amount">$3.00</span> is required to process your application.</p>
+                    </div>
+                    <form id="biodata-form">
+                        <div class="form-group">
+                            <label for="fullname" class="required">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="country-origin" class="required">Country of Origin</label>
+                            <select id="country-origin" name="country-origin" required="">
+                                <option value="">Select Country</option>
+                                <option value="india">India</option>
+                                <option value="philippines">Philippines</option>
+                                <option value="pakistan">Pakistan</option>
+                                <option value="bangladesh">Bangladesh</option>
+                                <option value="nigeria">Nigeria</option>
+                                <option value="ghana">Ghana</option>
+                                <option value="kenya">Kenya</option>
+                                <option value="sri-lanka">Sri Lanka</option>
+                                <option value="nepal">Nepal</option>
+                                <option value="indonesia">Indonesia</option>
+                                <option value="vietnam">Vietnam</option>
+                                <option value="egypt">Egypt</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="country-interest" class="required">Country of Interest</label>
+                            <select id="country-interest" name="country-interest" required="">
+                                <option value="">Select Country</option>
+                                <option value="canada">Canada</option>
+                                <option value="germany">Germany</option>
+                                <option value="uae">United Arab Emirates</option>
+                                <option value="qatar">Qatar</option>
+                                <option value="saudi-arabia">Saudi Arabia</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="australia">Australia</option>
+                                <option value="france">France</option>
+                                <option value="netherlands">Netherlands</option>
+                                <option value="singapore">Singapore</option>
+                                <option value="kuwait">Kuwait</option>
+                                <option value="oman">Oman</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="position" class="required">Desired Position</label>
+                            <select id="position" name="position" required="">
+                                <option value="">Select Position</option>
+                                <option value="mason">Mason</option>
+                                <option value="driver">Driver</option>
+                                <option value="cleaner">Cleaner</option>
+                                <option value="caretaker">Caretaker</option>
+                                <option value="security-guard">Security Guard</option>
+                                <option value="fire-fighter">Fire Fighter</option>
+                                <option value="front-office">Front Office Worker</option>
+                                <option value="construction">Construction Worker</option>
+                                <option value="plumber">Plumber</option>
+                                <option value="electrician">Electrician</option>
+                                <option value="welder">Welder</option>
+                                <option value="cook">Cook</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Work Experience (Years)</label>
+                            <input type="number" id="experience" name="experience" min="0" max="50">
+                        </div>
+                        <button type="submit" class="btn">Submit BioData</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Document Upload Page -->
+    <section id="documents" class="page-content">
+        <div class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">Upload Required Documents</h2>
+                    <p style="text-align: center; margin-bottom: 1.5rem;">Please upload all required documents. Passport size photo must be 1.5X2 inches.</p>
+                    
+                    <div class="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag &amp; Drop Files Here</h3>
+                        <p>or</p>
+                        <button class="btn" id="browse-btn">Browse Files</button>
+                        <input type="file" class="file-input" id="file-input" multiple="" accept="image/*,.pdf,.doc,.docx">
+                    </div>
+                    
+                    <div class="file-list" id="file-list">
+                        <div class="file-item">
+                            <div>
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Passport_Size_Photo.jpg</span>
+                            </div>
+                            <div>
+                                <span class="file-size">150KB</span>
+                                <i class="fas fa-check-circle" style="color: green; margin-left: 10px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Document Type</label>
+                        <select>
+                            <option>Passport</option>
+                            <option>Educational Certificate</option>
+                            <option>Work Experience Letter</option>
+                            <option>Medical Certificate</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit Documents</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interview Booking Page -->
+    <section id="interview" class="page-content">
+        <div class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">Book Your Interview</h2>
+                    
+                    <div class="form-group">
+                        <label for="interview-date" class="required">Select Interview Date</label>
+                        <input type="date" id="interview-date" name="interview-date" required="" min="2025-09-08">
+                    </div>
+                    
+                    <div class="calendar-container">
+                        <h3>Available Time Slots</h3>
+                        <div class="time-slots">
+                            <div class="time-slot">9:00 AM</div>
+                            <div class="time-slot">10:00 AM</div>
+                            <div class="time-slot">11:00 AM</div>
+                            <div class="time-slot">1:00 PM</div>
+                            <div class="time-slot">2:00 PM</div>
+                            <div class="time-slot">3:00 PM</div>
+                            <div class="time-slot">4:00 PM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interview-type">Interview Type</label>
+                        <select id="interview-type" name="interview-type">
+                            <option value="in-person">In-Person</option>
+                            <option value="online">Online Video Call</option>
+                            <option value="phone">Phone Interview</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Page -->
+    <section id="assessment" class="page-content">
+        <div class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">General Knowledge Assessment</h2>
+                    <p style="text-align: center; margin-bottom: 1.5rem;">You must score at least 70% to pass this assessment.</p>
+                    
+                    <div class="assessment-container">
+                        <form id="assessment-form">
+                            <div class="question">
+                                <div class="question-text">1. What does OSHA stand for in workplace safety?</div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" id="q1-a" name="q1" value="a">
+                                        <label for="q1-a">Occupational Safety and Health Administration</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q1-b" name="q1" value="b">
+                                        <label for="q1-b">Occupational Security and Health Association</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q1-c" name="q1" value="c">
+                                        <label for="q1-c">Organization for Safety and Health Awareness</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <div class="question-text">2. What is the primary purpose of personal protective equipment (PPE)?</div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" id="q2-a" name="q2" value="a">
+                                        <label for="q2-a">To protect workers from workplace hazards</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q2-b" name="q2" value="b">
+                                        <label for="q2-b">To make workers look more professional</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q2-c" name="q2" value="c">
+                                        <label for="q2-c">To keep workers warm in cold environments</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <div class="question-text">3. In case of a fire emergency, what does the acronym PASS stand for?</div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" id="q3-a" name="q3" value="a">
+                                        <label for="q3-a">Pull, Aim, Squeeze, Sweep</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q3-b" name="q3" value="b">
+                                        <label for="q3-b">Push, Alert, Secure, Safety</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q3-c" name="q3" value="c">
+                                        <label for="q3-c">Prevent, Avoid, Stop, Secure</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <div class="question-text">4. What should you do if you discover a hazardous situation at work?</div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" id="q4-a" name="q4" value="a">
+                                        <label for="q4-a">Report it to your supervisor immediately</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q4-b" name="q4" value="b">
+                                        <label for="q4-b">Ignore it if it's not your responsibility</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q4-c" name="q4" value="c">
+                                        <label for="q4-c">Try to fix it yourself without training</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <div class="question-text">5. Why is it important to follow safety procedures in the workplace?</div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" id="q5-a" name="q5" value="a">
+                                        <label for="q5-a">To prevent accidents and injuries</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q5-b" name="q5" value="b">
+                                        <label for="q5-b">To avoid getting yelled at by the boss</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="q5-c" name="q5" value="c">
+                                        <label for="q5-c">To make the workday go by faster</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn" id="submit-assessment">Submit Assessment</button>
+                        </form>
+                    </div>
+                    
+                    <div class="results" id="assessment-results">
+                        <h3>Assessment Results</h3>
+                        <p>Your score:</p>
+                        <div class="score" id="score">0%</div>
+                        <p id="result-message"></p>
+                        <button class="btn" id="retry-assessment">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Page -->
+    <section id="payment" class="page-content">
+        <div class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">Payment Processing</h2>
+                    
+                    <div class="fee-notice">
+                        <p><i class="fas fa-info-circle"></i> Application Fee: <span class="fee-amount">$3.00</span></p>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="paypal">
+                            <i class="fab fa-paypal"></i>
+                            <span>PayPal</span>
+                        </div>
+                        <div class="payment-method" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Credit Card</span>
+                        </div>
+                        <div class="payment-method" data-method="bank">
+                            <i class="fas fa-university"></i>
+                            <span>Bank Transfer</span>
+                        </div>
+                    </div>
+                    
+                    <div id="paypal-fields">
+                        <div class="form-group">
+                            <label for="paypal-email" class="required">PayPal Email</label>
+                            <input type="email" id="paypal-email" name="paypal-email" required="">
+                        </div>
+                    </div>
+                    
+                    <div id="card-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="card-number" class="required">Card Number</label>
+                            <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="expiry" class="required">Expiry Date</label>
+                                <input type="text" id="expiry" name="expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv" class="required">CVV</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card-name" class="required">Name on Card</label>
+                            <input type="text" id="card-name" name="card-name">
+                        </div>
+                    </div>
+                    
+                    <div id="bank-fields" style="display: none;">
+                        <div class="form-group">
+                            <label>Bank Transfer Instructions</label>
+                            <p>Please transfer the amount of $3.00 to the following bank account:</p>
+                            <p><strong>Bank Name:</strong> Global International Bank</p>
+                            <p><strong>Account Name:</strong> Skylin Global Workforce</p>
+                            <p><strong>Account Number:</strong> 1234567890</p>
+                            <p><strong>SWIFT Code:</strong> GLBANUSXX</p>
+                            <p>Please include your full name as a reference.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 1.5rem 0 1rem;">Terms and Conditions</h3>
+                    <div class="terms-container">
+                        <p>By proceeding with this payment, you agree to the following terms and conditions:</p>
+                        <ol>
+                            <li>This payment of $3 is a non-refundable application fee.</li>
+                            <li>All information provided must be accurate and truthful.</li>
+                            <li>Skylin Global Workforce will process your application within 10-15 business days.</li>
+                            <li>Additional documentation may be required during the processing period.</li>
+                            <li>Approval of your application is subject to meeting all requirements of the destination country.</li>
+                            <li>We reserve the right to cancel your application if any provided information is found to be fraudulent.</li>
+                            <li>All application fees are separate from any visa fees charged by governments.</li>
+                        </ol>
+                        <p style="color: red; font-weight: bold;">Disclaimer: Applicants with criminal backgrounds will be flagged by our system and may be subject to additional screening. Providing false information about criminal history will result in immediate application rejection and forfeiture of all fees paid.</p>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="agree-terms" required="">
+                        <label for="agree-terms" class="required">I have read and agree to the terms and conditions</label>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="pay-now-btn">Pay Now</button>
+                    
+                    <div class="success-message" id="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Payment Successful!</h3>
+                        <p>Your application fee has been processed successfully.</p>
+                        <p>Transaction Code: <strong id="transaction-code">SKY-789456123</strong></p>
+                        <button class="btn" id="download-receipt">Download Receipt as PDF</button>
+                    </div>
+                    
+                    <div id="receipt">
+                        <div class="receipt-header">
+                            <h2>SKYLIN GLOBAL WORKFORCE</h2>
+                            <p>Payment Receipt</p>
+                        </div>
+                        
+                        <div class="receipt-details">
+                            <div class="receipt-item">
+                                <span class="label">Receipt Number:</span>
+                                <span id="receipt-number">RCT-789456123</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Date:</span>
+                                <span id="receipt-date">01/01/2023</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Transaction Code:</span>
+                                <span id="receipt-transaction">SKY-789456123</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Payment Method:</span>
+                                <span id="receipt-method">PayPal</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Amount Paid:</span>
+                                <span id="receipt-amount">$3.00 USD</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Applicant Name:</span>
+                                <span id="receipt-name">John Doe</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Service:</span>
+                                <span>Labor Migration Application Fee</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span class="label">Status:</span>
+                                <span style="color: green;">Completed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="receipt-footer">
+                            <p>Thank you for your payment. This receipt confirms your transaction with Skylin Global Workforce.</p>
+                            <p>Website: www.skylin.org | Email: info@skylin.org</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="page-content active-page">
+        <div class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <div class="download-section">
+                        <i class="fas fa-file-archive"></i>
+                        <h2>Download Website Files</h2>
+                        <p>Click the button below to download all website files as a ZIP archive for hosting on your server.</p>
+                        <button class="btn" id="download-zip">Download ZIP File</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Skylin Global Workforce is a leading labor migration agency connecting skilled and non-skilled workers with international employment opportunities.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Global Plaza, International City</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@skylin.org</p>
+                    <p><i class="fas fa-globe"></i> www.skylin.org</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#" class="nav-link" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="contact">Contact &amp; BioData</a>
+                    <a href="#" class="nav-link" data-page="documents">Upload Documents</a>
+                    <a href="#" class="nav-link" data-page="interview">Book Interview</a>
+                    <a href="#" class="nav-link" data-page="assessment">Assessment</a>
+                    <a href="#" class="nav-link" data-page="download">Download</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 Skylin Global Workforce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize jsPDF
+        window.jsPDF = window.jspdf.jsPDF;
+        
+        // Navigation between pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active-page');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active-page');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // File upload functionality
+        const browseBtn = document.getElementById('browse-btn');
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+        
+        browseBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                for (let i = 0; i < fileInput.files.length; i++) {
+                    const file = fileInput.files[i];
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <div>
+                            <i class="fas fa-file"></i>
+                            <span>${file.name}</span>
+                        </div>
+                        <div>
+                            <span class="file-size">${Math.round(file.size / 1024)}KB</span>
+                            <i class="fas fa-check-circle" style="color: green; margin-left: 10px;"></i>
+                        </div>
+                    `;
+                    fileList.appendChild(fileItem);
+                }
+            }
+        });
+        
+        // Form submission handling
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Form submitted successfully!');
+                // In a real application, this would send data to a server
+            });
+        });
+        
+        // Set minimum date for interview to today
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const todayStr = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('interview-date').setAttribute('min', todayStr);
+        
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot').forEach(s => {
+                    s.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+        
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const methodType = this.getAttribute('data-method');
+                document.getElementById('paypal-fields').style.display = 'none';
+                document.getElementById('card-fields').style.display = 'none';
+                document.getElementById('bank-fields').style.display = 'none';
+                
+                if (methodType === 'paypal') {
+                    document.getElementById('paypal-fields').style.display = 'block';
+                } else if (methodType === 'card') {
+                    document.getElementById('card-fields').style.display = 'block';
+                } else if (methodType === 'bank') {
+                    document.getElementById('bank-fields').style.display = 'block';
+                }
+            });
+        });
+        
+        // Payment success simulation
+        document.getElementById('pay-now-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const termsAgreed = document.getElementById('agree-terms').checked;
+            if (!termsAgreed) {
+                alert('Please agree to the terms and conditions before proceeding.');
+                return;
+            }
+            
+            const selectedMethod = document.querySelector('.payment-method.active').getAttribute('data-method');
+            
+            if (selectedMethod === 'paypal') {
+                const paypalEmail = document.getElementById('paypal-email').value;
+                if (!paypalEmail) {
+                    alert('Please enter your PayPal email address.');
+                    return;
+                }
+            } else if (selectedMethod === 'card') {
+                const cardNumber = document.getElementById('card-number').value;
+                const expiry = document.getElementById('expiry').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('card-name').value;
+                
+                if (!cardNumber || !expiry || !cvv || !cardName) {
+                    alert('Please fill in all credit card details.');
+                    return;
+                }
+            }
+            
+            // Generate random transaction code
+            const transactionCode = 'SKY-' + Math.floor(100000000 + Math.random() * 900000000);
+            document.getElementById('transaction-code').textContent = transactionCode;
+            
+            // Update receipt details
+            const now = new Date();
+            document.getElementById('receipt-number').textContent = 'RCT-' + Math.floor(100000000 + Math.random() * 900000000);
+            document.getElementById('receipt-date').textContent = now.toLocaleDateString();
+            document.getElementById('receipt-transaction').textContent = transactionCode;
+            document.getElementById('receipt-method').textContent = selectedMethod.charAt(0).toUpperCase() + selectedMethod.slice(1);
+            document.getElementById('receipt-amount').textContent = '$3.00 USD';
+            
+            // Get user's name from contact form if available
+            const userName = document.getElementById('fullname').value || 'Applicant';
+            document.getElementById('receipt-name').textContent = userName;
+            
+            // Show success message
+            document.getElementById('success-message').style.display = 'block';
+        });
+        
+        // Generate PDF receipt
+        document.getElementById('download-receipt').addEventListener('click', function() {
+            // Create a new jsPDF instance
+            const doc = new jsPDF();
+            
+            // Add content to the PDF
+            doc.setFontSize(22);
+            doc.setTextColor(26, 79, 140);
+            doc.text('SKYLIN GLOBAL WORKFORCE', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(16);
+            doc.setTextColor(0, 0, 0);
+            doc.text('PAYMENT RECEIPT', 105, 30, { align: 'center' });
+            
+            // Add line separator
+            doc.setDrawColor(26, 79, 140);
+            doc.line(20, 35, 190, 35);
+            
+            // Add receipt details
+            doc.setFontSize(12);
+            doc.text(`Receipt Number: ${document.getElementById('receipt-number').textContent}`, 20, 45);
+            doc.text(`Date: ${document.getElementById('receipt-date').textContent}`, 20, 55);
+            doc.text(`Transaction Code: ${document.getElementById('receipt-transaction').textContent}`, 20, 65);
+            doc.text(`Payment Method: ${document.getElementById('receipt-method').textContent}`, 20, 75);
+            doc.text(`Amount Paid: ${document.getElementById('receipt-amount').textContent}`, 20, 85);
+            doc.text(`Applicant Name: ${document.getElementById('receipt-name').textContent}`, 20, 95);
+            doc.text('Service: Labor Migration Application Fee', 20, 105);
+            doc.setTextColor(0, 128, 0);
+            doc.text('Status: Completed', 20, 115);
+            
+            // Add footer
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(10);
+            doc.text('Thank you for your payment. This receipt confirms your transaction with Skylin Global Workforce.', 105, 140, { align: 'center' });
+            doc.text('Website: www.skylin.org | Email: info@skylin.org', 105, 150, { align: 'center' });
+            
+            // Add watermark
+            doc.setFontSize(60);
+            doc.setTextColor(230, 230, 230);
+            doc.text('SKYLIN', 105, 100, { align: 'center', angle: 45 });
+            
+            // Save the PDF
+            doc.save(`Skylin_Receipt_${document.getElementById('receipt-number').textContent}.pdf`);
+        });
+        
+        // Assessment functionality
+        document.getElementById('submit-assessment').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Correct answers
+            const correctAnswers = {
+                q1: 'a',
+                q2: 'a',
+                q3: 'a',
+                q4: 'a',
+                q5: 'a'
+            };
+            
+            // Calculate score
+            let score = 0;
+            for (const question in correctAnswers) {
+                const selectedOption = document.querySelector(`input[name="${question}"]:checked`);
+                if (selectedOption && selectedOption.value === correctAnswers[question]) {
+                    score++;
+                }
+            }
+            
+            const percentage = (score / Object.keys(correctAnswers).length) * 100;
+            
+            // Display results
+            document.getElementById('score').textContent = `${percentage}%`;
+            
+            if (percentage >= 70) {
+                document.getElementById('score').className = 'score pass';
+                document.getElementById('result-message').textContent = 'Congratulations! You have passed the assessment.';
+            } else {
+                document.getElementById('score').className = 'score fail';
+                document.getElementById('result-message').textContent = 'Sorry, you did not pass. Please try again.';
+            }
+            
+            // Show results
+            document.getElementById('assessment-results').style.display = 'block';
+            document.getElementById('assessment-form').style.display = 'none';
+        });
+        
+        document.getElementById('retry-assessment').addEventListener('click', function() {
+            // Reset form
+            document.getElementById('assessment-form').reset();
+            
+            // Show form and hide results
+            document.getElementById('assessment-form').style.display = 'block';
+            document.getElementById('assessment-results').style.display = 'none';
+        });
+        
+        // Download ZIP functionality
+        document.getElementById('download-zip').addEventListener('click', function() {
+            // Create a new JSZip instance
+            const zip = new JSZip();
+            
+            // Add HTML content
+            const htmlContent = document.documentElement.outerHTML;
+            zip.file("index.html", htmlContent);
+            
+            // Create a folder for assets
+            const assets = zip.folder("assets");
+            assets.file("README.txt", "Place your images, CSS, and JS files in this folder");
+            
+            // Generate the ZIP file
+            zip.generateAsync({type:"blob"}).then(function(content) {
+                // Save the ZIP file
+                saveAs(content, "skylin_website.zip");
+            });
+        });
+    </script>
+
+</body></html>

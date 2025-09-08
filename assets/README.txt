@@ -1,0 +1,1 @@
+Place your images, CSS, and JS files in this folder
